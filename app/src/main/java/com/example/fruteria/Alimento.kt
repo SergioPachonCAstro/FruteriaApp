@@ -12,6 +12,7 @@ data class Alimento(
     val latitud: Double? = null,
     val longitud: Double? = null,
     val fotoPath: String? = null,
+    val userUid: String = "",
 
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0

@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 class CatalogoActivity : ComponentActivity() {
@@ -67,15 +68,16 @@ class CatalogoActivity : ComponentActivity() {
         )
         listaProductos.adapter = adapter
 
-        // Botón para vaciar todo el catálogo.
+        // Botón para vaciar todo el catálogo del usuario actual.
         botonVaciar.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Vaciar catálogo")
-                .setMessage("¿Quieres borrar todos los productos?")
+                .setMessage("¿Quieres borrar todos tus productos?")
                 .setPositiveButton("Vaciar") { _, _ ->
+                    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
                     val dao = AppDatabase.obtener(this).alimentoDao()
                     lifecycleScope.launch {
-                        dao.borrarTodos()
+                        dao.borrarPorUsuario(currentUid)
                         cargarProductos()
                         Toast.makeText(
                             this@CatalogoActivity,
@@ -99,11 +101,12 @@ class CatalogoActivity : ComponentActivity() {
         cargarProductos()
     }
 
-    // Lee todos los alimentos de Room y actualiza la lista en pantalla.
+    // Lee los alimentos del usuario actual de Room y actualiza la lista en pantalla.
     private fun cargarProductos() {
+        val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
         val dao = AppDatabase.obtener(this).alimentoDao()
         lifecycleScope.launch {
-            val alimentos = dao.obtenerTodas()
+            val alimentos = dao.obtenerPorUsuario(currentUid)
             adapter.actualizarLista(alimentos)
             textoContador.text = "Productos: ${alimentos.size}"
         }

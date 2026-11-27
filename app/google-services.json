@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1041771705989",
+    "project_id": "appfruteria",
+    "storage_bucket": "appfruteria.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1041771705989:android:ebe9fbea8f9efe9d2d5bec",
+        "android_client_info": {
+          "package_name": "com.example.fruteria"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1041771705989-ke72qs62qgia5ccukd6eqktng9vajseg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fruteria",
+            "certificate_hash": "b88f5300977a1be07f76fb7dfcf370b13e95f38a"
+          }
+        },
+        {
+          "client_id": "1041771705989-9r3gavt9k0gd3uf2oebl2cc80vu9v9kv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvVU4rEOweBB0JuavPVRQOj2CzMZ_j0Io"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1041771705989-9r3gavt9k0gd3uf2oebl2cc80vu9v9kv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

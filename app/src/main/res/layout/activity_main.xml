@@ -12,6 +12,42 @@
         android:gravity="center"
         android:padding="20dp">
 
+        <!-- Saludo con el nombre del usuario y Botón Cerrar Sesión -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/textoSaludo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="¡Hola!"
+                android:textColor="#1B4332"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/botonCerrarSesion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:text="Cerrar sesión"
+                android:textColor="#1B4332"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:background="@drawable/boton_verde_pastel"
+                android:backgroundTint="@null" />
+        </LinearLayout>
+
         <!-- Título de la pantalla -->
         <TextView
             android:layout_width="wrap_content"

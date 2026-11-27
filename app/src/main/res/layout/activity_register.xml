@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/fondo_fruteria">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:text="La Huerta del Pecado"
+            android:textColor="#285238"
+            android:textSize="32sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="Crear una Cuenta"
+            android:textColor="#1B4332"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Campo Nombre -->
+        <EditText
+            android:id="@+id/campoNombreRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:hint="Nombre completo"
+            android:inputType="textPersonName|textCapWords" />
+
+        <!-- Campo Correo -->
+        <EditText
+            android:id="@+id/campoCorreoRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress" />
+
+        <!-- Campo Contraseña -->
+        <EditText
+            android:id="@+id/campoPasswordRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:hint="Contraseña (mínimo 6 caracteres)"
+            android:inputType="textPassword" />
+
+        <!-- Campo Repetir Contraseña -->
+        <EditText
+            android:id="@+id/campoRepeatPasswordRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:hint="Repetir contraseña"
+            android:inputType="textPassword" />
+
+        <!-- Indicador de Carga (ProgressBar) oculto por defecto -->
+        <ProgressBar
+            android:id="@+id/cargandoRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón Crear Cuenta -->
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Crear cuenta"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+        <!-- Texto / Botón Volver a Login -->
+        <TextView
+            android:id="@+id/textoVolverALogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:gravity="center"
+            android:text="¿Ya tienes cuenta? Inicia sesión"
+            android:textColor="#285238"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

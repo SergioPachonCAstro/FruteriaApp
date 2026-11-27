@@ -5,6 +5,7 @@
 
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
         android:name="android.hardware.camera"
@@ -22,15 +23,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Fruteria">
         <activity
-            android:name=".DetalleActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".CatalogoActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Fruteria"
@@ -41,6 +34,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Fruteria"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Fruteria"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".DetalleActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CatalogoActivity"
+            android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

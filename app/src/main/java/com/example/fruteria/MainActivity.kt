@@ -21,11 +21,16 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
 
     private var fotoPath: String? = null
     private var archivoFotoActual: File? = null
@@ -36,6 +41,8 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var ivFoto: ImageView
     private lateinit var textoUbicacion: TextView
+    private lateinit var textoSaludo: TextView
+    private lateinit var botonCerrarSesion: Button
 
     // (1) Lanzador para pedir permiso de Cámara
     private val pedirPermisoCamara = registerForActivityResult(
@@ -82,9 +89,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
+
+        // Verificar si hay sesión de usuario activa
+        val usuarioActual = auth.currentUser
+        if (usuarioActual == null) {
+            irALoginActivity()
+            return
+        }
+
         clienteUbicacion = LocationServices.getFusedLocationProviderClient(this)
 
         // Relacionamos los elementos del diseño con el código.
+        textoSaludo = findViewById(R.id.textoSaludo)
+        botonCerrarSesion = findViewById(R.id.botonCerrarSesion)
+
         val campoNombre = findViewById<EditText>(R.id.campoNombre)
         val campoPrecio = findViewById<EditText>(R.id.campoPrecio)
         val grupoTipo = findViewById<RadioGroup>(R.id.grupoTipo)
@@ -96,6 +116,15 @@ class MainActivity : ComponentActivity() {
 
         ivFoto = findViewById(R.id.ivFoto)
         textoUbicacion = findViewById(R.id.textoUbicacion)
+
+        // Cargar el nombre del usuario desde Firestore
+        cargarPerfilUsuario(usuarioActual.uid)
+
+        // Botón Cerrar sesión
+        botonCerrarSesion.setOnClickListener {
+            auth.signOut()
+            irALoginActivity()
+        }
 
         // Listeners para los botones de fotos y GPS
         botonCamara.setOnClickListener { pulsarBotonFoto() }
@@ -146,7 +175,8 @@ class MainActivity : ComponentActivity() {
                     "Verdura"
                 }
 
-                // Guardamos el alimento en la base de datos de Room con foto y ubicación opcionales.
+                // Guardamos el alimento en la base de datos de Room con foto y ubicación opcionales asociados al usuario actual.
+                val currentUid = auth.currentUser?.uid ?: ""
                 val dao = AppDatabase.obtener(this).alimentoDao()
                 lifecycleScope.launch {
                     val alimento = Alimento(
@@ -155,7 +185,8 @@ class MainActivity : ComponentActivity() {
                         tipo = tipo,
                         latitud = latitud,
                         longitud = longitud,
-                        fotoPath = fotoPath
+                        fotoPath = fotoPath,
+                        userUid = currentUid
                     )
                     dao.insertar(alimento)
                 }
@@ -253,5 +284,38 @@ class MainActivity : ComponentActivity() {
                     ).show()
                 }
             }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (auth.currentUser == null) {
+            irALoginActivity()
+        }
+    }
+
+    private fun cargarPerfilUsuario(uid: String) {
+        db.collection("usuarios").document(uid).get()
+            .addOnSuccessListener { document ->
+                if (document != null && document.exists()) {
+                    val nombre = document.getString("nombre") ?: ""
+                    if (nombre.isNotEmpty()) {
+                        textoSaludo.text = "¡Hola, $nombre!"
+                    } else {
+                        textoSaludo.text = "¡Hola!"
+                    }
+                } else {
+                    textoSaludo.text = "¡Hola!"
+                }
+            }
+            .addOnFailureListener {
+                textoSaludo.text = "¡Hola!"
+            }
+    }
+
+    private fun irALoginActivity() {
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 }
