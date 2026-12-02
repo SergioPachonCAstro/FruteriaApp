@@ -297,19 +297,70 @@ class MainActivity : ComponentActivity() {
         db.collection("usuarios").document(uid).get()
             .addOnSuccessListener { document ->
                 if (document != null && document.exists()) {
+                    // Documento existe: mostrar el saludo con su nombre
                     val nombre = document.getString("nombre") ?: ""
                     if (nombre.isNotEmpty()) {
                         textoSaludo.text = "¡Hola, $nombre!"
                     } else {
                         textoSaludo.text = "¡Hola!"
                     }
+                } else if (document != null && !document.exists()) {
+                    // Documento realmente inexistente en Firestore (usuario antiguo)
+                    // Permitir introducir el nombre y completar perfil sin sobrescribir perfiles existentes
+                    mostrarDialogoCompletarPerfil(uid)
                 } else {
                     textoSaludo.text = "¡Hola!"
                 }
             }
             .addOnFailureListener {
+                // No confundir un error de conexión con un documento inexistente
                 textoSaludo.text = "¡Hola!"
             }
+    }
+
+    private fun mostrarDialogoCompletarPerfil(uid: String) {
+        val inputNombre = EditText(this)
+        inputNombre.hint = "Escribe tu nombre"
+
+        val margin = (16 * resources.displayMetrics.density).toInt()
+        val container = android.widget.FrameLayout(this)
+        val params = android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        params.leftMargin = margin
+        params.rightMargin = margin
+        inputNombre.layoutParams = params
+        container.addView(inputNombre)
+
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Completar perfil")
+            .setMessage("No hemos encontrado tu perfil. Introduce tu nombre para completarlo:")
+            .setView(container)
+            .setCancelable(false)
+            .setPositiveButton("Guardar") { _, _ ->
+                val nombreIngresado = inputNombre.text.toString().trim()
+                if (nombreIngresado.isNotEmpty()) {
+                    val emailUsuario = auth.currentUser?.email ?: ""
+                    val datosUsuario = hashMapOf(
+                        "nombre" to nombreIngresado,
+                        "email" to emailUsuario,
+                        "fechaRegistro" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                    )
+                    db.collection("usuarios").document(uid).set(datosUsuario)
+                        .addOnSuccessListener {
+                            textoSaludo.text = "¡Hola, $nombreIngresado!"
+                            Toast.makeText(this, "Perfil completado correctamente", Toast.LENGTH_SHORT).show()
+                        }
+                        .addOnFailureListener {
+                            textoSaludo.text = "¡Hola, $nombreIngresado!"
+                        }
+                } else {
+                    Toast.makeText(this, "El nombre no puede estar vacío", Toast.LENGTH_SHORT).show()
+                    mostrarDialogoCompletarPerfil(uid)
+                }
+            }
+            .show()
     }
 
     private fun irALoginActivity() {

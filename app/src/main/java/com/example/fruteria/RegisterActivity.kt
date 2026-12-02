@@ -86,20 +86,20 @@ class RegisterActivity : ComponentActivity() {
         // 2. Mostrar la carga y desactivar botón
         mostrarCarga(true)
 
-        // 3. Crear cuenta con Firebase Authentication
+        // 3. Crear cuenta con Firebase Authentication (nunca guardar contraseña en Firestore)
         auth.createUserWithEmailAndPassword(correo, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show()
                     val uid = auth.currentUser?.uid
                     if (uid != null) {
-                        // 7. Guardar perfil del usuario en Firestore (colección "usuarios")
+                        // Guardar perfil del usuario en la colección "usuarios" con documento = UID
                         guardarPerfilEnFirestore(uid, nombre, correo)
                     } else {
-                        irAMainActivity()
+                        mostrarCarga(false)
+                        Toast.makeText(this, "Error inesperado al crear la cuenta.", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    // 5. Fallo en Auth: mostrar mensaje de error en español
+                    // Fallo en Auth: mostrar mensaje de error en español
                     mostrarCarga(false)
                     val e = task.exception
                     val mensaje = when (e) {
@@ -125,12 +125,20 @@ class RegisterActivity : ComponentActivity() {
         db.collection("usuarios").document(uid)
             .set(datosUsuario)
             .addOnSuccessListener {
-                // Éxito total: entrar a la app principal
+                // Registro completado con éxito sólo al guardar en Firestore
+                Toast.makeText(this, "Registro completado con éxito.", Toast.LENGTH_SHORT).show()
                 irAMainActivity()
             }
             .addOnFailureListener {
-                // Entrar a la app principal aunque falle la escritura en Firestore
-                irAMainActivity()
+                // Si falla el guardado en Firestore, ocultar carga, avisar al usuario, cerrar sesión y volver a Login
+                mostrarCarga(false)
+                Toast.makeText(
+                    this,
+                    "Su cuenta se ha creado, pero no se ha podido guardar el perfil. Por favor, vuelva a intentarlo.",
+                    Toast.LENGTH_LONG
+                ).show()
+                auth.signOut()
+                finish()
             }
     }
 

@@ -32,12 +32,6 @@ class LoginActivity : ComponentActivity() {
 
         auth = FirebaseAuth.getInstance()
 
-        // Si ya hay sesión iniciada, abrir la pantalla principal
-        if (auth.currentUser != null) {
-            irAMainActivity()
-            return
-        }
-
         campoCorreo = findViewById(R.id.campoCorreoLogin)
         campoPassword = findViewById(R.id.campoPasswordLogin)
         btnIniciarSesion = findViewById(R.id.btnIniciarSesion)
@@ -56,7 +50,8 @@ class LoginActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (auth.currentUser != null) {
+        // Se comprueba la sesión únicamente en onStart para evitar abrir MainActivity dos veces
+        if (auth.currentUser != null && !isFinishing) {
             irAMainActivity()
         }
     }
