@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/fondo_fruteria">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:text="Perfil de Usuario"
+            android:textColor="#285238"
+            android:textSize="30sp" />
+
+        <!-- Avatar -->
+        <ImageView
+            android:id="@+id/imagenPerfilOtroUsuario"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Foto de perfil del usuario"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_person_avatar" />
+
+        <!-- Nombre del Usuario -->
+        <TextView
+            android:id="@+id/textoNombrePerfilOtroUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:textColor="#1B4332"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Título Descripción -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Descripción"
+            android:textColor="#1B4332"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Texto Descripción -->
+        <TextView
+            android:id="@+id/textoDescripcionPerfilOtroUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:background="@drawable/cuadro_verde_pastel"
+            android:padding="16dp"
+            android:textColor="#285238"
+            android:textSize="15sp" />
+
+        <!-- Indicador de Carga -->
+        <ProgressBar
+            android:id="@+id/cargandoPerfilOtroUsuario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón Enviar mensaje (desactivado por ahora) -->
+        <Button
+            android:id="@+id/btnEnviarMensaje"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:enabled="false"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Enviar mensaje"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+        <!-- Botón Volver -->
+        <Button
+            android:id="@+id/btnVolverPerfilOtroUsuario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Volver"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+    </LinearLayout>
+</ScrollView>

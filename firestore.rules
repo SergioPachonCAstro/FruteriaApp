@@ -8,10 +8,14 @@ service cloud.firestore {
     }
 
     // Regla para la colección usuarios:
-    // Permite leer y escribir únicamente si el usuario está autenticado
-    // y su UID coincide con el identificador del documento.
+    // - Cualquier usuario autenticado puede leer los perfiles públicos de otros usuarios.
+    // - Solo el propio usuario autenticado puede crear o modificar su propio documento (su UID coincide con userId).
+    // - Se impide explícitamente incluir los campos "email", "password" o "contrasena" en el documento.
     match /usuarios/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['email', 'password', 'contrasena']);
+      allow delete: if false;
     }
   }
 }

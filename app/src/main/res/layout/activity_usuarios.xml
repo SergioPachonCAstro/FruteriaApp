@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/fondo_fruteria">
+
+    <!-- Título de la pantalla -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="Usuarios Registrados"
+        android:textColor="#1B4332"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <!-- Indicador de Carga -->
+    <ProgressBar
+        android:id="@+id/cargandoUsuarios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone" />
+
+    <!-- Lista de Usuarios -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaUsuarios"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Botón Volver -->
+    <Button
+        android:id="@+id/btnVolverUsuarios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:text="Volver"
+        android:textColor="#1B4332"
+        android:textStyle="bold"
+        android:background="@drawable/boton_verde_pastel"
+        android:backgroundTint="@null" />
+
+</LinearLayout>

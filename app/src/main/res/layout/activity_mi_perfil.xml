@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/fondo_fruteria">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:text="Mi Perfil"
+            android:textColor="#285238"
+            android:textSize="30sp" />
+
+        <!-- Imagen de Perfil Predeterminada -->
+        <ImageView
+            android:id="@+id/imagenPerfilMiPerfil"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Foto de perfil predeterminada"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_person_avatar" />
+
+        <!-- Campo Nombre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Nombre"
+            android:textColor="#1B4332"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/campoNombrePerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:hint="Tu nombre"
+            android:inputType="textPersonName|textCapWords" />
+
+        <!-- Campo Descripción -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Descripción / Estado"
+            android:textColor="#1B4332"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/campoDescripcionPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:hint="Añade una breve descripción sobre ti"
+            android:inputType="textMultiLine"
+            android:minLines="2" />
+
+        <!-- Indicador de Carga -->
+        <ProgressBar
+            android:id="@+id/cargandoPerfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón Guardar cambios -->
+        <Button
+            android:id="@+id/btnGuardarPerfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Guardar cambios"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+        <!-- Botón Volver -->
+        <Button
+            android:id="@+id/btnVolverPerfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Volver"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+    </LinearLayout>
+</ScrollView>

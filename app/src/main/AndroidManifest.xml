@@ -54,6 +54,22 @@
         <activity
             android:name=".CatalogoActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".MiPerfilActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Fruteria"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Fruteria" />
+
+        <activity
+            android:name=".PerfilUsuarioActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Fruteria" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

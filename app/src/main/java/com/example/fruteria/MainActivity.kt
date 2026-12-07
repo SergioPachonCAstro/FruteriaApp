@@ -111,6 +111,9 @@ class MainActivity : ComponentActivity() {
         val botonAnadir = findViewById<Button>(R.id.botonAnadir)
         val botonCatalogo = findViewById<Button>(R.id.botonCatalogo)
 
+        val botonMiPerfil = findViewById<Button>(R.id.botonMiPerfil)
+        val botonUsuarios = findViewById<Button>(R.id.botonUsuarios)
+
         val botonCamara: ImageButton = findViewById(R.id.botonCamara)
         val botonUbicacion: ImageButton = findViewById(R.id.botonUbicacion)
 
@@ -124,6 +127,17 @@ class MainActivity : ComponentActivity() {
         botonCerrarSesion.setOnClickListener {
             auth.signOut()
             irALoginActivity()
+        }
+
+        // Botones de Navegación del Usuario
+        botonMiPerfil.setOnClickListener {
+            val intent = Intent(this, MiPerfilActivity::class.java)
+            startActivity(intent)
+        }
+
+        botonUsuarios.setOnClickListener {
+            val intent = Intent(this, UsuariosActivity::class.java)
+            startActivity(intent)
         }
 
         // Listeners para los botones de fotos y GPS
@@ -293,6 +307,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Actualizar saludo por si el usuario cambió su nombre en "Mi Perfil"
+        val uid = auth.currentUser?.uid
+        if (uid != null) {
+            cargarPerfilUsuario(uid)
+        }
+    }
+
     private fun cargarPerfilUsuario(uid: String) {
         db.collection("usuarios").document(uid).get()
             .addOnSuccessListener { document ->
@@ -341,10 +364,10 @@ class MainActivity : ComponentActivity() {
             .setPositiveButton("Guardar") { _, _ ->
                 val nombreIngresado = inputNombre.text.toString().trim()
                 if (nombreIngresado.isNotEmpty()) {
-                    val emailUsuario = auth.currentUser?.email ?: ""
                     val datosUsuario = hashMapOf(
                         "nombre" to nombreIngresado,
-                        "email" to emailUsuario,
+                        "descripcion" to "",
+                        "fotoUrl" to "",
                         "fechaRegistro" to com.google.firebase.firestore.FieldValue.serverTimestamp()
                     )
                     db.collection("usuarios").document(uid).set(datosUsuario)

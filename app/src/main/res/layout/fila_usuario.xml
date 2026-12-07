@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/cuadro_verde_pastel"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp">
+
+    <!-- Foto Avatar -->
+    <ImageView
+        android:id="@+id/ivAvatarFilaUsuario"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Avatar del usuario"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_person_avatar" />
+
+    <!-- Datos del usuario -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/nombreFilaUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1B4332"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/descripcionFilaUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#285238"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</LinearLayout>
