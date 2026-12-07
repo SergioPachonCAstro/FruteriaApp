@@ -19,6 +19,8 @@ class UsuariosActivity : ComponentActivity() {
     private lateinit var cargando: ProgressBar
     private lateinit var btnVolver: Button
 
+    private var uidsNoLeidosActuales: Set<String> = emptySet()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_usuarios)
@@ -33,6 +35,7 @@ class UsuariosActivity : ComponentActivity() {
 
         adapter = UsuarioAdapter(
             usuarios = emptyList(),
+            uidsConMensajesNoLeidos = emptySet(),
             onClick = { usuario ->
                 val intent = Intent(this, PerfilUsuarioActivity::class.java)
                 intent.putExtra("USER_ID_EXTRA", usuario.uid)
@@ -50,9 +53,25 @@ class UsuariosActivity : ComponentActivity() {
         viewModel.cargarListaUsuarios()
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.iniciarEscuchaMensajesPendientes()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.detenerEscuchaMensajesPendientes()
+    }
+
     private fun observarViewModel() {
         viewModel.listaUsuarios.observe(this) { lista ->
-            adapter.actualizarLista(lista)
+            adapter.actualizarLista(lista, uidsNoLeidosActuales)
+        }
+
+        viewModel.uidsNoLeidos.observe(this) { setUids ->
+            uidsNoLeidosActuales = setUids
+            val listaActual = viewModel.listaUsuarios.value ?: emptyList()
+            adapter.actualizarLista(listaActual, setUids)
         }
 
         viewModel.cargando.observe(this) { esCargando ->

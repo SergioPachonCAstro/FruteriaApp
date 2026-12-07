@@ -31,6 +31,8 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var db: FirebaseFirestore
+    private val chatRepository = ChatRepository()
+    private var listenerUnread: com.google.firebase.firestore.ListenerRegistration? = null
 
     private var fotoPath: String? = null
     private var archivoFotoActual: File? = null
@@ -42,6 +44,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var ivFoto: ImageView
     private lateinit var textoUbicacion: TextView
     private lateinit var textoSaludo: TextView
+    private lateinit var ivMensajesNoLeidos: ImageView
     private lateinit var botonCerrarSesion: Button
 
     // (1) Lanzador para pedir permiso de Cámara
@@ -103,7 +106,13 @@ class MainActivity : ComponentActivity() {
 
         // Relacionamos los elementos del diseño con el código.
         textoSaludo = findViewById(R.id.textoSaludo)
+        ivMensajesNoLeidos = findViewById(R.id.ivMensajesNoLeidos)
         botonCerrarSesion = findViewById(R.id.botonCerrarSesion)
+
+        ivMensajesNoLeidos.setOnClickListener {
+            val intent = Intent(this, UsuariosActivity::class.java)
+            startActivity(intent)
+        }
 
         val campoNombre = findViewById<EditText>(R.id.campoNombre)
         val campoPrecio = findViewById<EditText>(R.id.campoPrecio)
@@ -310,7 +319,24 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         if (auth.currentUser == null) {
             irALoginActivity()
+            return
         }
+
+        // Escuchar mensajes no leídos en tiempo real para mostrar el icono con indicador rojo
+        listenerUnread?.remove()
+        listenerUnread = chatRepository.escucharMensajesPendientes { setUids ->
+            if (setUids.isNotEmpty()) {
+                ivMensajesNoLeidos.visibility = View.VISIBLE
+            } else {
+                ivMensajesNoLeidos.visibility = View.GONE
+            }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        listenerUnread?.remove()
+        listenerUnread = null
     }
 
     override fun onResume() {

@@ -5,13 +5,20 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.ListenerRegistration
 
 class UsuariosViewModel(
-    private val repository: UsuarioRepository = UsuarioRepository()
+    private val repository: UsuarioRepository = UsuarioRepository(),
+    private val chatRepository: ChatRepository = ChatRepository()
 ) : ViewModel() {
+
+    private var listenerUnread: ListenerRegistration? = null
 
     private val _listaUsuarios = MutableLiveData<List<Usuario>>()
     val listaUsuarios: LiveData<List<Usuario>> = _listaUsuarios
+
+    private val _uidsNoLeidos = MutableLiveData<Set<String>>()
+    val uidsNoLeidos: LiveData<Set<String>> = _uidsNoLeidos
 
     private val _cargando = MutableLiveData<Boolean>()
     val cargando: LiveData<Boolean> = _cargando
@@ -41,7 +48,24 @@ class UsuariosViewModel(
         )
     }
 
+    fun iniciarEscuchaMensajesPendientes() {
+        detenerEscuchaMensajesPendientes()
+        listenerUnread = chatRepository.escucharMensajesPendientes { setUids ->
+            _uidsNoLeidos.value = setUids
+        }
+    }
+
+    fun detenerEscuchaMensajesPendientes() {
+        listenerUnread?.remove()
+        listenerUnread = null
+    }
+
     fun limpiarMensajeError() {
         _mensajeError.value = null
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        detenerEscuchaMensajesPendientes()
     }
 }

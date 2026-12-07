@@ -42,4 +42,14 @@
             android:textSize="13sp" />
     </LinearLayout>
 
+    <!-- Indicador de punto rojo para mensajes no leídos -->
+    <ImageView
+        android:id="@+id/indicadorNoLeidoFilaUsuario"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginStart="8dp"
+        android:src="@drawable/ic_red_dot"
+        android:contentDescription="Mensaje no leído"
+        android:visibility="gone" />
+
 </LinearLayout>

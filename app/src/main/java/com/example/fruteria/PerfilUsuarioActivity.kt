@@ -1,6 +1,7 @@
 package com.example.fruteria
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -58,10 +59,20 @@ class PerfilUsuarioActivity : ComponentActivity() {
         )
         recyclerPublicaciones.adapter = adapter
 
-        // Botón Enviar mensaje permanece desactivado
-        btnEnviarMensaje.isEnabled = false
-        btnEnviarMensaje.setOnClickListener {
-            Toast.makeText(this, "El chat se implementará en el próximo bloque.", Toast.LENGTH_SHORT).show()
+        targetUserId = intent.getStringExtra("USER_ID_EXTRA") ?: ""
+
+        // Botón Enviar mensaje
+        if (currentUid != null && targetUserId.isNotEmpty() && currentUid != targetUserId) {
+            btnEnviarMensaje.isEnabled = true
+            btnEnviarMensaje.setOnClickListener {
+                val nombreEnviar = if (textoNombre.text.isNotEmpty()) textoNombre.text.toString() else "Usuario"
+                val intentChat = Intent(this, ChatActivity::class.java)
+                intentChat.putExtra("OTRO_USER_ID_EXTRA", targetUserId)
+                intentChat.putExtra("OTRO_USER_NOMBRE_EXTRA", nombreEnviar)
+                startActivity(intentChat)
+            }
+        } else {
+            btnEnviarMensaje.isEnabled = false
         }
 
         btnVolver.setOnClickListener {
@@ -70,7 +81,6 @@ class PerfilUsuarioActivity : ComponentActivity() {
 
         observarViewModel()
 
-        targetUserId = intent.getStringExtra("USER_ID_EXTRA") ?: ""
         viewModel.cargarPerfilUsuario(targetUserId)
     }
 

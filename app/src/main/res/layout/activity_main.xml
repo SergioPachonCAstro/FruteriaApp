@@ -30,6 +30,17 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Icono con punto rojo para mensajes sin leer -->
+            <ImageView
+                android:id="@+id/ivMensajesNoLeidos"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="12dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_unread_mail"
+                android:contentDescription="Mensajes pendientes de leer"
+                android:visibility="gone" />
+
             <Button
                 android:id="@+id/botonCerrarSesion"
                 android:layout_width="wrap_content"

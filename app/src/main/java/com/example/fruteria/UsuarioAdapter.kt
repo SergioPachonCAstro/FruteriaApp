@@ -3,17 +3,20 @@ package com.example.fruteria
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class UsuarioAdapter(
     private var usuarios: List<Usuario>,
+    private var uidsConMensajesNoLeidos: Set<String> = emptySet(),
     private val onClick: (Usuario) -> Unit
 ) : RecyclerView.Adapter<UsuarioAdapter.ViewHolder>() {
 
     class ViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
         val nombre = vista.findViewById<TextView>(R.id.nombreFilaUsuario)
         val descripcion = vista.findViewById<TextView>(R.id.descripcionFilaUsuario)
+        val indicadorNoLeido = vista.findViewById<ImageView>(R.id.indicadorNoLeidoFilaUsuario)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -36,6 +39,13 @@ class UsuarioAdapter(
             holder.descripcion.visibility = View.VISIBLE
         }
 
+        // Mostrar punto rojo si este usuario nos envió mensajes sin leer
+        if (uidsConMensajesNoLeidos.contains(usuario.uid)) {
+            holder.indicadorNoLeido.visibility = View.VISIBLE
+        } else {
+            holder.indicadorNoLeido.visibility = View.GONE
+        }
+
         holder.itemView.setOnClickListener {
             onClick(usuario)
         }
@@ -45,8 +55,9 @@ class UsuarioAdapter(
         return usuarios.size
     }
 
-    fun actualizarLista(nuevaLista: List<Usuario>) {
+    fun actualizarLista(nuevaLista: List<Usuario>, nuevosUidsNoLeidos: Set<String> = uidsConMensajesNoLeidos) {
         usuarios = nuevaLista
+        uidsConMensajesNoLeidos = nuevosUidsNoLeidos
         notifyDataSetChanged()
     }
 }
