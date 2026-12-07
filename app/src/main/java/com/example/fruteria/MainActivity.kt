@@ -120,9 +120,9 @@ class MainActivity : ComponentActivity() {
         val botonAnadir = findViewById<Button>(R.id.botonAnadir)
         val botonCatalogo = findViewById<Button>(R.id.botonCatalogo)
 
-        val botonMiPerfil = findViewById<Button>(R.id.botonMiPerfil)
-        val botonUsuarios = findViewById<Button>(R.id.botonUsuarios)
-        val botonComunidad = findViewById<Button>(R.id.botonComunidad)
+        val botonMiPerfil: ImageButton = findViewById(R.id.botonMiPerfil)
+        val botonUsuarios: ImageButton = findViewById(R.id.botonUsuarios)
+        val botonComunidad: ImageButton = findViewById(R.id.botonComunidad)
 
         val botonCamara: ImageButton = findViewById(R.id.botonCamara)
         val botonUbicacion: ImageButton = findViewById(R.id.botonUbicacion)

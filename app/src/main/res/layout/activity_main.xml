@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/fondo_fruteria">
+    android:background="@drawable/fondo_fruteria_nuevo">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,13 +12,35 @@
         android:gravity="center"
         android:padding="20dp">
 
-        <!-- Saludo con el nombre del usuario y Botón Cerrar Sesión -->
+        <!-- Título de la pantalla -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="La Huerta del Pecado"
+            android:textColor="#1B4332"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:background="@drawable/cuadro_crema_transparente"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp" />
+
+        <!-- Saludo con el nombre del usuario y Botón Cerrar Sesión en cuadro verde pastel para lectura clara -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+            android:background="@drawable/cuadro_verde_pastel"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:layout_marginBottom="16dp">
 
             <TextView
                 android:id="@+id/textoSaludo"
@@ -58,17 +80,6 @@
                 android:background="@drawable/boton_verde_pastel"
                 android:backgroundTint="@null" />
         </LinearLayout>
-
-        <!-- Título de la pantalla -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:fontFamily="sans-serif-light"
-            android:gravity="center"
-            android:text="La Huerta del Pecado"
-            android:textColor="#285238"
-            android:textSize="32sp" />
 
         <!-- Nombre del producto -->
         <EditText
@@ -219,67 +230,117 @@
             android:background="@drawable/boton_verde_pastel"
             android:backgroundTint="@null" />
 
-        <!-- Botones de Navegación del Usuario (Mi perfil y Usuarios) -->
+        <!-- Botones de Navegación del Usuario en una única fila horizontal con iconos y texto debajo -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp">
 
-            <Button
-                android:id="@+id/botonMiPerfil"
+            <!-- Elemento 1: Mi perfil -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:minHeight="0dp"
-                android:minWidth="0dp"
-                android:text="Mi perfil"
-                android:textColor="#1B4332"
-                android:textStyle="bold"
-                android:background="@drawable/boton_verde_pastel"
-                android:backgroundTint="@null" />
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginEnd="20dp">
 
-            <Button
-                android:id="@+id/botonUsuarios"
+                <ImageButton
+                    android:id="@+id/botonMiPerfil"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_profile"
+                    android:contentDescription="Mi perfil"
+                    android:scaleType="centerInside"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:backgroundTint="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Mi perfil"
+                    android:textColor="#1B4332"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp" />
+            </LinearLayout>
+
+            <!-- Elemento 2: Usuarios -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:minHeight="0dp"
-                android:minWidth="0dp"
-                android:text="Usuarios"
-                android:textColor="#1B4332"
-                android:textStyle="bold"
-                android:background="@drawable/boton_verde_pastel"
-                android:backgroundTint="@null" />
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginEnd="20dp">
+
+                <ImageButton
+                    android:id="@+id/botonUsuarios"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_users"
+                    android:contentDescription="Usuarios"
+                    android:scaleType="centerInside"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:backgroundTint="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Usuarios"
+                    android:textColor="#1B4332"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp" />
+            </LinearLayout>
+
+            <!-- Elemento 3: Comunidad -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageButton
+                    android:id="@+id/botonComunidad"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_community"
+                    android:contentDescription="Comunidad"
+                    android:scaleType="centerInside"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:backgroundTint="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Comunidad"
+                    android:textColor="#1B4332"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/boton_verde_pastel"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp" />
+            </LinearLayout>
+
         </LinearLayout>
-
-        <!-- Botón Comunidad ajustado -->
-        <Button
-            android:id="@+id/botonComunidad"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
-            android:paddingStart="28dp"
-            android:paddingEnd="28dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp"
-            android:minHeight="0dp"
-            android:minWidth="0dp"
-            android:text="Comunidad"
-            android:textColor="#1B4332"
-            android:textStyle="bold"
-            android:background="@drawable/boton_verde_pastel"
-            android:backgroundTint="@null" />
 
     </LinearLayout>
 </ScrollView>

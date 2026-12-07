@@ -4,35 +4,45 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
     android:paddingTop="4dp"
     android:paddingBottom="4dp">
 
-    <!-- Burbuja del mensaje -->
+    <!-- Tarjeta del mensaje (~75% de ancho de pantalla, altura automática) -->
     <LinearLayout
         android:id="@+id/contenedorBurbujaMensaje"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="12dp"
         android:background="@drawable/cuadro_verde_pastel">
 
-        <!-- Texto del mensaje -->
+        <!-- Remitente o "Tú" -->
+        <TextView
+            android:id="@+id/autorFilaMensaje"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textColor="#1B4332"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Texto completo del mensaje -->
         <TextView
             android:id="@+id/textoMensaje"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#1B4332"
+            android:layout_marginBottom="6dp"
+            android:textColor="#285238"
             android:textSize="15sp" />
 
-        <!-- Hora del mensaje -->
+        <!-- Hora en la parte inferior derecha -->
         <TextView
             android:id="@+id/fechaMensaje"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:layout_marginTop="4dp"
             android:textColor="#666666"
             android:textSize="11sp" />
 

@@ -19,22 +19,23 @@ class MensajeAdapter(
 
     private val formatoHora = SimpleDateFormat("HH:mm", Locale.getDefault())
 
-    // Fondo verde pastel para mensajes propios
+    // Fondo verde pastel para tarjetas de mensajes propios
     private val fondoPropio = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE
         setColor(Color.parseColor("#D8F3DC"))
-        cornerRadius = 32f
+        cornerRadius = 24f
     }
 
-    // Fondo neutro para mensajes recibidos
+    // Fondo gris claro para tarjetas de mensajes recibidos
     private val fondoRecibido = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE
         setColor(Color.parseColor("#E8E8E8"))
-        cornerRadius = 32f
+        cornerRadius = 24f
     }
 
     class ViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
         val burbuja = vista.findViewById<LinearLayout>(R.id.contenedorBurbujaMensaje)
+        val autor = vista.findViewById<TextView>(R.id.autorFilaMensaje)
         val texto = vista.findViewById<TextView>(R.id.textoMensaje)
         val fecha = vista.findViewById<TextView>(R.id.fechaMensaje)
     }
@@ -56,19 +57,37 @@ class MensajeAdapter(
             holder.fecha.text = ""
         }
 
-        val params = holder.burbuja.layoutParams as LinearLayout.LayoutParams
+        val displayMetrics = holder.itemView.context.resources.displayMetrics
+        val density = displayMetrics.density
+        val padding12dp = (12 * density).toInt()
+        val marginVertical = (4 * density).toInt()
 
-        // Diferenciar mensajes propios (derecha, verde) vs recibidos (izquierda, gris)
+        // Calcular ancho uniforme aproximado al 75% de la pantalla
+        val cardWidth = (displayMetrics.widthPixels * 0.75).toInt()
+
+        val params = holder.burbuja.layoutParams as LinearLayout.LayoutParams
+        params.width = cardWidth
+        params.height = LinearLayout.LayoutParams.WRAP_CONTENT
+
+        // Diferenciar mensajes propios (derecha, verde pastel, "Tú") vs recibidos (izquierda, gris claro, "Remitente")
         if (currentUid != null && mensaje.autorUid == currentUid) {
             params.gravity = Gravity.END
+            params.setMargins(0, marginVertical, 0, marginVertical)
             holder.burbuja.background = fondoPropio
+            holder.autor.text = "Tú"
+            holder.autor.setTextColor(Color.parseColor("#1B4332"))
             holder.texto.setTextColor(Color.parseColor("#1B4332"))
         } else {
             params.gravity = Gravity.START
+            params.setMargins(0, marginVertical, 0, marginVertical)
             holder.burbuja.background = fondoRecibido
+            holder.autor.text = "Remitente"
+            holder.autor.setTextColor(Color.parseColor("#555555"))
             holder.texto.setTextColor(Color.parseColor("#222222"))
         }
 
+        // Aplicar el padding de 12dp al contenedor completo de la tarjeta
+        holder.burbuja.setPadding(padding12dp, padding12dp, padding12dp, padding12dp)
         holder.burbuja.layoutParams = params
     }
 
