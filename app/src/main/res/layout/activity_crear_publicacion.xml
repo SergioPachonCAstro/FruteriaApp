@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/fondo_fruteria">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:text="Nueva Publicación"
+            android:textColor="#285238"
+            android:textSize="28sp" />
+
+        <!-- Campo Texto (Obligatorio) -->
+        <EditText
+            android:id="@+id/campoTextoPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="top|start"
+            android:hint="¿Qué quieres compartir hoy?"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:background="@drawable/cuadro_verde_pastel"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Añadir una imagen (opcional):"
+            android:textColor="#1B4332"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Botones de Cámara y Galería -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp">
+
+            <ImageButton
+                android:id="@+id/btnCamaraPublicacion"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="16dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_camera"
+                android:contentDescription="Hacer foto con cámara"
+                android:scaleType="centerInside"
+                android:background="@drawable/boton_verde_pastel"
+                android:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnGaleriaPublicacion"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Galería"
+                android:textColor="#1B4332"
+                android:textStyle="bold"
+                android:background="@drawable/boton_verde_pastel"
+                android:backgroundTint="@null" />
+
+        </LinearLayout>
+
+        <!-- Vista previa de la imagen seleccionada -->
+        <ImageView
+            android:id="@+id/ivVistaPreviaPublicacion"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_marginBottom="16dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="Vista previa de la imagen seleccionada" />
+
+        <!-- Indicador de Carga -->
+        <ProgressBar
+            android:id="@+id/cargandoCrearPublicacion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón Publicar -->
+        <Button
+            android:id="@+id/btnPublicar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Publicar"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+        <!-- Botón Volver -->
+        <Button
+            android:id="@+id/btnVolverCrearPublicacion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Volver"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/cuadro_verde_pastel"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- Encabezado: Autor y Fecha -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/autorNombreFilaPublicacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#1B4332"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/fechaFilaPublicacion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#555555"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Texto de la publicación -->
+    <TextView
+        android:id="@+id/textoFilaPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textColor="#285238"
+        android:textSize="15sp" />
+
+    <!-- Imagen opcional de la publicación -->
+    <ImageView
+        android:id="@+id/ivImagenFilaPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginBottom="8dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="Imagen de la publicación" />
+
+    <!-- Botón Borrar (visible solo si la publicación pertenece al usuario en sesión) -->
+    <Button
+        android:id="@+id/btnBorrarFilaPublicacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:text="Borrar"
+        android:textColor="#A00000"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:background="@drawable/boton_verde_pastel"
+        android:backgroundTint="@null"
+        android:visibility="gone" />
+
+</LinearLayout>

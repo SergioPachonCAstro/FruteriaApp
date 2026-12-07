@@ -96,6 +96,17 @@
         </LinearLayout>
 
         <Button
+            android:id="@+id/btnCompartirComunidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Compartir en la comunidad"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
+        <Button
             android:id="@+id/botonVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

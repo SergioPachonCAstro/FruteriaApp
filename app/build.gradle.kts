@@ -67,4 +67,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+
+    // Glide para cargar imágenes desde URL
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }

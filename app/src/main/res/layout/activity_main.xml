@@ -251,5 +251,24 @@
                 android:backgroundTint="@null" />
         </LinearLayout>
 
+        <!-- Botón Comunidad ajustado -->
+        <Button
+            android:id="@+id/botonComunidad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Comunidad"
+            android:textColor="#1B4332"
+            android:textStyle="bold"
+            android:background="@drawable/boton_verde_pastel"
+            android:backgroundTint="@null" />
+
     </LinearLayout>
 </ScrollView>

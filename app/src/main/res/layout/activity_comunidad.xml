@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/fondo_fruteria">
+
+    <!-- Título -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:text="Comunidad"
+        android:textColor="#1B4332"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <!-- Botón Nueva publicación -->
+    <Button
+        android:id="@+id/btnNuevaPublicacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:text="+ Nueva publicación"
+        android:textColor="#1B4332"
+        android:textStyle="bold"
+        android:background="@drawable/boton_verde_pastel"
+        android:backgroundTint="@null" />
+
+    <!-- Indicador de Carga -->
+    <ProgressBar
+        android:id="@+id/cargandoComunidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone" />
+
+    <!-- Lista de Publicaciones -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaComunidad"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Botón Volver -->
+    <Button
+        android:id="@+id/btnVolverComunidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:text="Volver"
+        android:textColor="#1B4332"
+        android:textStyle="bold"
+        android:background="@drawable/boton_verde_pastel"
+        android:backgroundTint="@null" />
+
+</LinearLayout>

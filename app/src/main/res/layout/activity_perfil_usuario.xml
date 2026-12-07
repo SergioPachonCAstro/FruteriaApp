@@ -67,6 +67,24 @@
             android:textColor="#285238"
             android:textSize="15sp" />
 
+        <!-- Publicaciones de este usuario -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Publicaciones del usuario"
+            android:textColor="#1B4332"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaPublicacionesOtroUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="16dp" />
+
         <!-- Indicador de Carga -->
         <ProgressBar
             android:id="@+id/cargandoPerfilOtroUsuario"

@@ -1,5 +1,6 @@
 package com.example.fruteria
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -8,16 +9,21 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class PerfilUsuarioActivity : ComponentActivity() {
 
     private lateinit var viewModel: PerfilUsuarioViewModel
+    private lateinit var adapter: PublicacionAdapter
 
     private lateinit var textoNombre: TextView
     private lateinit var textoDescripcion: TextView
     private lateinit var btnEnviarMensaje: Button
     private lateinit var btnVolver: Button
     private lateinit var cargando: ProgressBar
+
+    private var targetUserId: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +37,27 @@ class PerfilUsuarioActivity : ComponentActivity() {
         btnVolver = findViewById(R.id.btnVolverPerfilOtroUsuario)
         cargando = findViewById(R.id.cargandoPerfilOtroUsuario)
 
+        val recyclerPublicaciones = findViewById<RecyclerView>(R.id.listaPublicacionesOtroUsuario)
+        recyclerPublicaciones.layoutManager = LinearLayoutManager(this)
+
+        val currentUid = viewModel.obtenerUsuarioActualUid()
+
+        adapter = PublicacionAdapter(
+            publicaciones = emptyList(),
+            usuarioActualUid = currentUid,
+            onBorrarClick = { post ->
+                AlertDialog.Builder(this)
+                    .setTitle("Eliminar publicación")
+                    .setMessage("¿Quieres eliminar esta publicación?")
+                    .setPositiveButton("Eliminar") { _, _ ->
+                        viewModel.borrarPublicacion(post)
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
+            }
+        )
+        recyclerPublicaciones.adapter = adapter
+
         // Botón Enviar mensaje permanece desactivado
         btnEnviarMensaje.isEnabled = false
         btnEnviarMensaje.setOnClickListener {
@@ -43,8 +70,20 @@ class PerfilUsuarioActivity : ComponentActivity() {
 
         observarViewModel()
 
-        val userId = intent.getStringExtra("USER_ID_EXTRA") ?: ""
-        viewModel.cargarPerfilUsuario(userId)
+        targetUserId = intent.getStringExtra("USER_ID_EXTRA") ?: ""
+        viewModel.cargarPerfilUsuario(targetUserId)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (targetUserId.isNotEmpty()) {
+            viewModel.iniciarEscuchaPublicacionesUsuario(targetUserId)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.detenerEscucha()
     }
 
     private fun observarViewModel() {
@@ -53,6 +92,10 @@ class PerfilUsuarioActivity : ComponentActivity() {
                 textoNombre.text = if (usuario.nombre.isNotEmpty()) usuario.nombre else "Usuario sin nombre"
                 textoDescripcion.text = if (usuario.descripcion.isNotEmpty()) usuario.descripcion else "Sin descripción"
             }
+        }
+
+        viewModel.publicaciones.observe(this) { lista ->
+            adapter.actualizarLista(lista)
         }
 
         viewModel.cargando.observe(this) { esCargando ->

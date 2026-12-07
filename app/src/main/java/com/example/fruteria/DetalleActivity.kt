@@ -78,6 +78,16 @@ class DetalleActivity : ComponentActivity() {
             consultarInformacionNutricional(nombre, textoNutricional)
         }
 
+        // Botón para compartir producto en la comunidad
+        val btnCompartirComunidad = findViewById<Button>(R.id.btnCompartirComunidad)
+        btnCompartirComunidad.setOnClickListener {
+            val precioFormateado = String.format(Locale.getDefault(), "%.2f €/kg", precio)
+            val textoPreparado = "¡Mirad este producto de Mi Frutería! Nombre: $nombre, Precio: $precioFormateado, Tipo: $tipo."
+            val intentCrear = android.content.Intent(this, CrearPublicacionActivity::class.java)
+            intentCrear.putExtra("TEXTO_PREPARADO_EXTRA", textoPreparado)
+            startActivity(intentCrear)
+        }
+
         // Cerramos esta pantalla para regresar a la anterior.
         botonVolver.setOnClickListener {
             finish()

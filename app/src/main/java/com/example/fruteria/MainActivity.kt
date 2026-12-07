@@ -113,6 +113,7 @@ class MainActivity : ComponentActivity() {
 
         val botonMiPerfil = findViewById<Button>(R.id.botonMiPerfil)
         val botonUsuarios = findViewById<Button>(R.id.botonUsuarios)
+        val botonComunidad = findViewById<Button>(R.id.botonComunidad)
 
         val botonCamara: ImageButton = findViewById(R.id.botonCamara)
         val botonUbicacion: ImageButton = findViewById(R.id.botonUbicacion)
@@ -129,7 +130,7 @@ class MainActivity : ComponentActivity() {
             irALoginActivity()
         }
 
-        // Botones de Navegación del Usuario
+        // Botones de Navegación del Usuario y Comunidad
         botonMiPerfil.setOnClickListener {
             val intent = Intent(this, MiPerfilActivity::class.java)
             startActivity(intent)
@@ -137,6 +138,11 @@ class MainActivity : ComponentActivity() {
 
         botonUsuarios.setOnClickListener {
             val intent = Intent(this, UsuariosActivity::class.java)
+            startActivity(intent)
+        }
+
+        botonComunidad.setOnClickListener {
+            val intent = Intent(this, ComunidadActivity::class.java)
             startActivity(intent)
         }
 
